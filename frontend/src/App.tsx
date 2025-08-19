@@ -5,10 +5,12 @@ import HomePage from "./layout/homepage/Homepage"
 
 export default function App() {
 	return (
-		<>
+		<div className="min-h-screen flex flex-col">
 			<NavBar />
-			<HomePage />
+			<div className="flex-1">
+				<HomePage />
+			</div>
 			<Footer />
-		</>
+		</div>
 	)
 }
