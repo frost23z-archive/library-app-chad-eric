@@ -2,6 +2,8 @@ import { useEffect, useState } from "react"
 import { FaChevronLeft, FaChevronRight } from "react-icons/fa"
 import { FaArrowRightLong } from "react-icons/fa6"
 import type BookModel from "../../../models/BookModel"
+import ErrorMessage from "../../../utils/ErrorMessage"
+import LoadingSpinner from "../../../utils/LoadingSpinner"
 import CarouselBook from "./CarouselBook"
 
 interface ApiResponse {
@@ -139,20 +141,13 @@ export default function Carousel() {
 				{/* Desktop Carousel */}
 				<div className="hidden lg:block relative">
 					{loading ? (
-						<div className="flex justify-center items-center h-96">
-							<div className="animate-spin rounded-full h-12 w-12 border-b-2 border-purple-600"></div>
-						</div>
+						<LoadingSpinner size="lg" className="h-96" message="Loading books..." />
 					) : error ? (
-						<div className="flex justify-center items-center h-96">
-							<div className="text-center">
-								<p className="text-red-600 mb-4">Error loading books: {error}</p>
-								<button
-									onClick={() => window.location.reload()}
-									className="px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700"
-								>
-									Retry
-								</button>
-							</div>
+						<div className="h-96">
+							<ErrorMessage
+								message={error}
+								onRetry={() => window.location.reload()}
+							/>
 						</div>
 					) : (
 						<>
@@ -200,19 +195,9 @@ export default function Carousel() {
 				{/* Mobile/Tablet Grid */}
 				<div className="lg:hidden">
 					{loading ? (
-						<div className="flex justify-center items-center h-64">
-							<div className="animate-spin rounded-full h-12 w-12 border-b-2 border-purple-600"></div>
-						</div>
+						<LoadingSpinner size="md" className="h-64" message="Loading books..." />
 					) : error ? (
-						<div className="text-center">
-							<p className="text-red-600 mb-4">Error loading books: {error}</p>
-							<button
-								onClick={() => window.location.reload()}
-								className="px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700"
-							>
-								Retry
-							</button>
-						</div>
+						<ErrorMessage message={error} onRetry={() => window.location.reload()} />
 					) : (
 						<div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
 							{books.slice(0, 3).map((book, index) => (
