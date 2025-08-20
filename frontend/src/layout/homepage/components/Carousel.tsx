@@ -1,12 +1,52 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { FaChevronLeft, FaChevronRight } from "react-icons/fa"
 import { FaArrowRightLong } from "react-icons/fa6"
+import type BookModel from "../../../models/BookModel"
 import CarouselBook from "./CarouselBook"
+
+interface ApiResponse {
+	_embedded: {
+		books: BookModel[]
+	}
+}
 
 export default function Carousel() {
 	const [currentSlide, setCurrentSlide] = useState(0)
+	const [books, setBooks] = useState<BookModel[]>([])
+	const [loading, setLoading] = useState(true)
+	const [error, setError] = useState<string | null>(null)
+
 	const totalSlides = 3
 	const booksPerSlide = 5
+
+	// Fetch books from API
+	useEffect(() => {
+		const fetchBooks = async () => {
+			try {
+				setLoading(true)
+				const response = await fetch("http://localhost:8080/api/books")
+
+				if (!response.ok) {
+					throw new Error(`HTTP error! status: ${response.status}`)
+				}
+
+				const data: ApiResponse = await response.json()
+
+				if (data._embedded && data._embedded.books) {
+					setBooks(data._embedded.books)
+				} else {
+					throw new Error("Invalid API response format")
+				}
+			} catch (err) {
+				console.error("Error fetching books:", err)
+				setError(err instanceof Error ? err.message : "Failed to fetch books")
+			} finally {
+				setLoading(false)
+			}
+		}
+
+		fetchBooks()
+	}, [])
 
 	const nextSlide = () => {
 		setCurrentSlide(prev => (prev + 1) % totalSlides)
@@ -61,13 +101,27 @@ export default function Carousel() {
 	)
 
 	// Generate books array for a slide
-	const renderBooksGrid = () => (
-		<div className="grid grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-8 p-8">
-			{Array.from({ length: booksPerSlide }).map((_, bookIndex) => (
-				<CarouselBook key={bookIndex} />
-			))}
-		</div>
-	)
+	const renderBooksGrid = (slideIndex: number) => {
+		const startIndex = slideIndex * booksPerSlide
+		const slideBooks = books.slice(startIndex, startIndex + booksPerSlide)
+
+		// Fill empty slots if we don't have enough books
+		const booksToShow = Array.from(
+			{ length: booksPerSlide },
+			(_, index) => slideBooks[index] || null
+		)
+
+		return (
+			<div className="grid grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-8 p-8">
+				{booksToShow.map((book, bookIndex) => (
+					<CarouselBook
+						key={book?.id || `empty-${slideIndex}-${bookIndex}`}
+						book={book}
+					/>
+				))}
+			</div>
+		)
+	}
 
 	return (
 		<section className="py-16 bg-gradient-to-b from-gray-50 to-white">
@@ -84,48 +138,88 @@ export default function Carousel() {
 
 				{/* Desktop Carousel */}
 				<div className="hidden lg:block relative">
-					{/* Carousel Container */}
-					<div className="overflow-hidden rounded-2xl relative">
-						<div
-							className="flex transition-transform duration-500 ease-in-out"
-							style={{ transform: `translateX(-${currentSlide * 100}%)` }}
-						>
-							{Array.from({ length: totalSlides }).map((_, slideIndex) => (
-								<div key={slideIndex} className="w-full flex-shrink-0">
-									{renderBooksGrid()}
-								</div>
-							))}
+					{loading ? (
+						<div className="flex justify-center items-center h-96">
+							<div className="animate-spin rounded-full h-12 w-12 border-b-2 border-purple-600"></div>
 						</div>
+					) : error ? (
+						<div className="flex justify-center items-center h-96">
+							<div className="text-center">
+								<p className="text-red-600 mb-4">Error loading books: {error}</p>
+								<button
+									onClick={() => window.location.reload()}
+									className="px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700"
+								>
+									Retry
+								</button>
+							</div>
+						</div>
+					) : (
+						<>
+							{/* Carousel Container */}
+							<div className="overflow-hidden rounded-2xl relative">
+								<div
+									className="flex transition-transform duration-500 ease-in-out"
+									style={{ transform: `translateX(-${currentSlide * 100}%)` }}
+								>
+									{Array.from({ length: totalSlides }).map((_, slideIndex) => (
+										<div key={slideIndex} className="w-full flex-shrink-0">
+											{renderBooksGrid(slideIndex)}
+										</div>
+									))}
+								</div>
 
-						{/* Navigation Buttons - positioned relative to the content area */}
-						<NavButton
-							direction="prev"
-							onClick={prevSlide}
-							ariaLabel="Previous books"
-						/>
-						<NavButton direction="next" onClick={nextSlide} ariaLabel="Next books" />
-					</div>
+								{/* Navigation Buttons - positioned relative to the content area */}
+								<NavButton
+									direction="prev"
+									onClick={prevSlide}
+									ariaLabel="Previous books"
+								/>
+								<NavButton
+									direction="next"
+									onClick={nextSlide}
+									ariaLabel="Next books"
+								/>
+							</div>
 
-					{/* Slide Indicators */}
-					<div className="flex justify-center mt-6 space-x-2">
-						{Array.from({ length: totalSlides }).map((_, index) => (
-							<SlideIndicator
-								key={index}
-								index={index}
-								isActive={index === currentSlide}
-								onClick={() => setCurrentSlide(index)}
-							/>
-						))}
-					</div>
+							{/* Slide Indicators */}
+							<div className="flex justify-center mt-6 space-x-2">
+								{Array.from({ length: totalSlides }).map((_, index) => (
+									<SlideIndicator
+										key={index}
+										index={index}
+										isActive={index === currentSlide}
+										onClick={() => setCurrentSlide(index)}
+									/>
+								))}
+							</div>
+						</>
+					)}
 				</div>
 
 				{/* Mobile/Tablet Grid */}
 				<div className="lg:hidden">
-					<div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-						{Array.from({ length: 3 }).map((_, index) => (
-							<CarouselBook key={index} />
-						))}
-					</div>
+					{loading ? (
+						<div className="flex justify-center items-center h-64">
+							<div className="animate-spin rounded-full h-12 w-12 border-b-2 border-purple-600"></div>
+						</div>
+					) : error ? (
+						<div className="text-center">
+							<p className="text-red-600 mb-4">Error loading books: {error}</p>
+							<button
+								onClick={() => window.location.reload()}
+								className="px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700"
+							>
+								Retry
+							</button>
+						</div>
+					) : (
+						<div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+							{books.slice(0, 3).map((book, index) => (
+								<CarouselBook key={book?.id || index} book={book} />
+							))}
+						</div>
+					)}
 				</div>
 
 				{/* View More Button */}
