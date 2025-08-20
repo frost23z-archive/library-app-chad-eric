@@ -1,3 +1,4 @@
+import { Link } from "react-router"
 import { FaArrowRightLong } from "react-icons/fa6"
 
 export default function ExploreTopBook() {
@@ -22,20 +23,14 @@ export default function ExploreTopBook() {
 					<p className="text-xl text-purple-100 mb-8 max-w-2xl">
 						Discover worlds beyond imagination. Where will your next chapter take you?
 					</p>
-					<div className="flex flex-col sm:flex-row gap-4">
-						<a
-							href="/search"
+					<div className="flex justify-start">
+						<Link
+							to="/search"
 							className="inline-flex items-center justify-center px-8 py-4 bg-gradient-to-r from-yellow-400 to-orange-400 text-gray-900 font-semibold rounded-full hover:from-yellow-300 hover:to-orange-300 transform hover:scale-105 transition-all duration-200 shadow-lg"
 						>
-							Explore top books
+							Explore our catalog
 							<FaArrowRightLong className="ml-2 w-5 h-5" />
-						</a>
-						<a
-							href="#"
-							className="inline-flex items-center justify-center px-8 py-4 border-2 border-white text-white font-semibold rounded-full hover:bg-white hover:text-purple-900 transition-all duration-200"
-						>
-							Browse categories
-						</a>
+						</Link>
 					</div>
 				</div>
 			</div>

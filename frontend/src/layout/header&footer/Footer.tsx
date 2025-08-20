@@ -1,9 +1,10 @@
 import type { IconType } from "react-icons"
 import { FaFacebook, FaGithub, FaTwitter } from "react-icons/fa"
+import { Link } from "react-router"
 
-interface NavLink {
+interface FooterLink {
 	label: string
-	href: string
+	to: string
 }
 
 interface SocialLink {
@@ -13,10 +14,10 @@ interface SocialLink {
 }
 
 export default function Footer() {
-	const navLinks: NavLink[] = [
-		{ label: "Home", href: "#" },
-		{ label: "Search Books", href: "#" },
-		{ label: "About", href: "#" }
+	const navLinks: FooterLink[] = [
+		{ label: "Home", to: "/" },
+		{ label: "Search Books", to: "/search" },
+		{ label: "About", to: "#" }
 	]
 
 	const socialLinks: SocialLink[] = [
@@ -34,15 +35,25 @@ export default function Footer() {
 						© 2025 Library App, Inc. All rights reserved.
 					</p>
 					<nav className="flex flex-wrap justify-center md:justify-end gap-4 md:gap-6">
-						{navLinks.map(({ label, href }) => (
-							<a
-								key={label}
-								href={href}
-								className="text-gray-300 hover:text-white transition-colors text-sm md:text-base"
-							>
-								{label}
-							</a>
-						))}
+						{navLinks.map(({ label, to }) =>
+							to === "#" ? (
+								<a
+									key={label}
+									href={to}
+									className="text-gray-300 hover:text-white transition-colors text-sm md:text-base"
+								>
+									{label}
+								</a>
+							) : (
+								<Link
+									key={label}
+									to={to}
+									className="text-gray-300 hover:text-white transition-colors text-sm md:text-base"
+								>
+									{label}
+								</Link>
+							)
+						)}
 					</nav>
 				</div>
 

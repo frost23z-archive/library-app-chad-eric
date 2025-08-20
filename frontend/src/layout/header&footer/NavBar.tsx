@@ -2,9 +2,10 @@ import { useState } from "react"
 import type { IconType } from "react-icons"
 import { FaBars, FaHome, FaSearch, FaTimes, FaUser } from "react-icons/fa"
 import { LuLibrary } from "react-icons/lu"
+import { NavLink } from "react-router"
 
-interface NavLink {
-	href: string
+interface NavLinkItem {
+	to: string
 	icon: IconType
 	label: string
 }
@@ -12,9 +13,9 @@ interface NavLink {
 export default function NavBar() {
 	const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false)
 
-	const navLinks: NavLink[] = [
-		{ href: "#", icon: FaHome, label: "Home" },
-		{ href: "#", icon: FaSearch, label: "Search Books" }
+	const navLinks: NavLinkItem[] = [
+		{ to: "/", icon: FaHome, label: "Home" },
+		{ to: "/search", icon: FaSearch, label: "Search Books" }
 	]
 
 	return (
@@ -22,12 +23,15 @@ export default function NavBar() {
 			<div className="container mx-auto px-4">
 				<div className="flex justify-between items-center">
 					{/* Logo */}
-					<div className="flex items-center space-x-2">
+					<NavLink
+						to="/"
+						className="flex items-center space-x-2 hover:opacity-80 transition-opacity"
+					>
 						<LuLibrary className="text-white text-2xl" />
 						<span className="text-white text-xl sm:text-2xl font-bold">
 							Library App
 						</span>
-					</div>
+					</NavLink>
 
 					{/* Mobile menu button */}
 					<button
@@ -46,15 +50,21 @@ export default function NavBar() {
 					{/* Desktop Navigation */}
 					<div className="hidden md:flex items-center space-x-8">
 						<div className="flex space-x-6">
-							{navLinks.map(({ href, icon: Icon, label }) => (
-								<a
+							{navLinks.map(({ to, icon: Icon, label }) => (
+								<NavLink
 									key={label}
-									href={href}
-									className="text-gray-300 hover:text-white transition-colors flex items-center space-x-2"
+									to={to}
+									className={({ isActive }) =>
+										`transition-colors flex items-center space-x-2 ${
+											isActive
+												? "text-white font-semibold"
+												: "text-gray-300 hover:text-white"
+										}`
+									}
 								>
 									<Icon className="w-4 h-4" />
 									<span>{label}</span>
-								</a>
+								</NavLink>
 							))}
 						</div>
 						<a
@@ -71,16 +81,22 @@ export default function NavBar() {
 				{isMenuOpen && (
 					<div className="md:hidden mt-4 pb-4 border-t border-gray-700 pt-4">
 						<div className="flex flex-col space-y-2">
-							{navLinks.map(({ href, icon: Icon, label }) => (
-								<a
+							{navLinks.map(({ to, icon: Icon, label }) => (
+								<NavLink
 									key={label}
-									href={href}
+									to={to}
 									onClick={() => setIsMenuOpen(false)}
-									className="text-gray-300 hover:text-white py-2 transition-colors flex items-center space-x-2"
+									className={({ isActive }) =>
+										`py-2 transition-colors flex items-center space-x-2 ${
+											isActive
+												? "text-white font-semibold"
+												: "text-gray-300 hover:text-white"
+										}`
+									}
 								>
 									<Icon className="w-4 h-4" />
 									<span>{label}</span>
-								</a>
+								</NavLink>
 							))}
 							<a
 								href="#"
