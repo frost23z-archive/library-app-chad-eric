@@ -1,4 +1,5 @@
-import bookImg from "./../../../Images/BooksImages/book-luv2code-1000.png"
+import { Link } from "react-router"
+import bookImg from "./../../../Images/BooksImages/new-book-0.png"
 import type BookModel from "../../../models/BookModel"
 
 interface CarouselBookProps {
@@ -38,12 +39,18 @@ export default function CarouselBook({ book }: CarouselBookProps) {
 					{displayTitle}
 				</h6>
 				<p className="text-sm text-gray-600 mb-4">{displayCategory}</p>
-				<a
-					className="inline-flex items-center justify-center w-full px-6 py-3 bg-gradient-to-r from-purple-600 to-blue-600 text-white font-medium rounded-full hover:from-purple-700 hover:to-blue-700 transform hover:scale-105 transition-all duration-200 shadow-md"
-					href="#"
-				>
-					Reserve Now
-				</a>
+				{book?.id ? (
+					<Link
+						to={`/checkout/${book.id}`}
+						className="inline-flex items-center justify-center w-full px-6 py-3 bg-gradient-to-r from-purple-600 to-blue-600 text-white font-medium rounded-full hover:from-purple-700 hover:to-blue-700 transform hover:scale-105 transition-all duration-200 shadow-md"
+					>
+						Reserve Now
+					</Link>
+				) : (
+					<div className="inline-flex items-center justify-center w-full px-6 py-3 bg-gray-300 text-gray-500 font-medium rounded-full cursor-not-allowed">
+						Loading...
+					</div>
+				)}
 			</div>
 		</div>
 	)

@@ -1,4 +1,5 @@
-import bookImg from "../../../Images/BooksImages/book-luv2code-1000.png"
+import { Link } from "react-router"
+import bookImg from "../../../Images/BooksImages/new-book-0.png"
 import type BookModel from "../../../models/BookModel"
 import { getCategoryDisplayName } from "../../../utils/categoryUtils"
 
@@ -56,9 +57,12 @@ export const SearchBook: React.FC<{ book: BookModel }> = ({ book }) => {
 
 				{/* Action Button */}
 				<div className="flex-shrink-0 flex items-center justify-center lg:justify-end">
-					<button className="w-full lg:w-auto px-6 py-3 bg-gradient-to-r from-purple-600 to-blue-600 text-white font-semibold rounded-xl hover:from-purple-700 hover:to-blue-700 transform hover:scale-105 transition-all duration-200 shadow-lg">
+					<Link
+						to={`/checkout/${book.id}`}
+						className="w-full lg:w-auto px-6 py-3 bg-gradient-to-r from-purple-600 to-blue-600 text-white font-semibold rounded-xl hover:from-purple-700 hover:to-blue-700 transform hover:scale-105 transition-all duration-200 shadow-lg text-center"
+					>
 						View Details
-					</button>
+					</Link>
 				</div>
 			</div>
 		</div>

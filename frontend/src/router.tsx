@@ -1,6 +1,7 @@
 import type { RouteObject } from "react-router"
 import { createBrowserRouter } from "react-router"
 import App from "./App"
+import { BookCheckoutPage } from "./layout/bookcheckoutpage/BookCheckoutPage"
 import HomePage from "./layout/homepage/Homepage"
 import { SearchBooksPage } from "./layout/searchbookpage/SearchBooksPage"
 
@@ -16,6 +17,10 @@ export const routes: RouteObject[] = [
 			{
 				path: "search",
 				element: <SearchBooksPage />
+			},
+			{
+				path: "checkout/:bookId",
+				element: <BookCheckoutPage />
 			}
 		]
 	}
