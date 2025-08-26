@@ -7,9 +7,9 @@ export default function App() {
 	return (
 		<div className="min-h-screen flex flex-col">
 			<NavBar />
-			<div className="flex-1">
+			<main className="flex-1">
 				<Outlet />
-			</div>
+			</main>
 			<Footer />
 		</div>
 	)

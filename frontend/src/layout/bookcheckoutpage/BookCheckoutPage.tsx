@@ -115,7 +115,7 @@ export const BookCheckoutPage = () => {
 	}
 
 	return (
-		<div className="bg-gray-50 min-h-screen">
+		<div className="bg-gray-50">
 			<div className="container mx-auto px-4 py-8">
 				{/* Desktop View */}
 				<div className="hidden lg:block">

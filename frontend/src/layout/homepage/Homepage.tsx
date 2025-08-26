@@ -5,11 +5,11 @@ import LibraryServices from "./components/LibraryServices"
 
 export default function HomePage() {
 	return (
-		<main className="min-h-screen">
+		<>
 			<ExploreTopBook />
 			<Carousel />
 			<Heros />
 			<LibraryServices />
-		</main>
+		</>
 	)
 }

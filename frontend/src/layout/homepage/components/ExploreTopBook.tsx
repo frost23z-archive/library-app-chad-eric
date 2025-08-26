@@ -1,5 +1,5 @@
 import { FaArrowRightLong } from "react-icons/fa6"
-import { Link } from "react-router"
+import { LinkIconButton } from "../../../utils/Button"
 
 export default function ExploreTopBook() {
 	return (
@@ -24,13 +24,15 @@ export default function ExploreTopBook() {
 						Discover worlds beyond imagination. Where will your next chapter take you?
 					</p>
 					<div className="flex justify-start">
-						<Link
+						<LinkIconButton
 							to="/search"
-							className="inline-flex items-center justify-center px-8 py-4 bg-gradient-to-r from-yellow-400 to-orange-400 text-gray-900 font-semibold rounded-full hover:from-yellow-300 hover:to-orange-300 transform hover:scale-105 transition-all duration-200 shadow-lg"
+							variant="secondary"
+							size="lg"
+							icon={<FaArrowRightLong className="w-5 h-5" />}
+							iconPosition="right"
 						>
 							Explore our catalog
-							<FaArrowRightLong className="ml-2 w-5 h-5" />
-						</Link>
+						</LinkIconButton>
 					</div>
 				</div>
 			</div>

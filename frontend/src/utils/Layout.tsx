@@ -68,7 +68,7 @@ export function PageWrapper({
 	className?: string
 }) {
 	return (
-		<div className={`min-h-screen bg-gradient-to-b from-gray-50 to-white ${className}`.trim()}>
+		<div className={`bg-gradient-to-b from-gray-50 to-white ${className}`.trim()}>
 			{children}
 		</div>
 	)

@@ -192,7 +192,7 @@ export default function Carousel() {
 					)}
 				</div>
 
-				{/* Mobile/Tablet Grid */}
+				{/* Mobile/Tablet Grid - Show same books as desktop for consistency */}
 				<div className="lg:hidden">
 					{loading ? (
 						<LoadingSpinner size="md" className="h-64" message="Loading books..." />
@@ -200,9 +200,50 @@ export default function Carousel() {
 						<ErrorMessage message={error} onRetry={() => window.location.reload()} />
 					) : (
 						<div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-							{books.slice(0, 3).map((book, index) => (
-								<CarouselBook key={book?.id || index} book={book} />
-							))}
+							{books
+								.slice(
+									currentSlide * booksPerSlide,
+									(currentSlide + 1) * booksPerSlide
+								)
+								.map((book, index) => (
+									<CarouselBook key={book?.id || index} book={book} />
+								))}
+						</div>
+					)}
+
+					{/* Mobile Navigation */}
+					{books.length > 3 && (
+						<div className="flex justify-center items-center mt-6 gap-4">
+							<button
+								onClick={prevSlide}
+								disabled={currentSlide === 0}
+								className="p-2 bg-white border border-gray-300 rounded-full shadow-md hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
+								aria-label="Previous books"
+							>
+								<FaChevronLeft className="w-4 h-4" />
+							</button>
+
+							<div className="flex space-x-2">
+								{Array.from({ length: totalSlides }).map((_, index) => (
+									<button
+										key={index}
+										onClick={() => setCurrentSlide(index)}
+										className={`w-2 h-2 rounded-full transition-all duration-200 ${
+											index === currentSlide ? "bg-purple-600" : "bg-gray-300"
+										}`}
+										aria-label={`Go to slide ${index + 1}`}
+									/>
+								))}
+							</div>
+
+							<button
+								onClick={nextSlide}
+								disabled={currentSlide === totalSlides - 1}
+								className="p-2 bg-white border border-gray-300 rounded-full shadow-md hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
+								aria-label="Next books"
+							>
+								<FaChevronRight className="w-4 h-4" />
+							</button>
 						</div>
 					)}
 				</div>
