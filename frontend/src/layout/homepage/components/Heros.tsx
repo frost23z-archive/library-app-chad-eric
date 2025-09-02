@@ -1,7 +1,11 @@
+import { useAuth0 } from "@auth0/auth0-react"
+import { Link } from "react-router-dom"
 import img2 from "./../../../Images/PublicImages/image-2.jpg"
 import img1 from "./../../../Images/PublicImages/image-4.jpg"
 
 export default function Heros() {
+	const { isAuthenticated, isLoading } = useAuth0()
+
 	return (
 		<section className="py-16 bg-white">
 			<div className="container mx-auto px-4">
@@ -25,18 +29,21 @@ export default function Heros() {
 							the top content for you!
 						</p>
 						<div className="flex flex-col sm:flex-row gap-4">
-							<a
-								href="#"
-								className="inline-flex items-center justify-center px-8 py-4 bg-gradient-to-r from-purple-600 to-blue-600 text-white font-semibold rounded-full hover:from-purple-700 hover:to-blue-700 transform hover:scale-105 transition-all duration-200 shadow-lg"
-							>
-								Share Your Reading List
-							</a>
-							<a
-								href="#"
-								className="inline-flex items-center justify-center px-8 py-4 border-2 border-purple-600 text-purple-600 font-semibold rounded-full hover:bg-purple-50 transition-all duration-200"
-							>
-								Browse Recommendations
-							</a>
+							{isLoading ? null : isAuthenticated ? (
+								<Link
+									to="/search"
+									className="inline-flex items-center justify-center px-8 py-4 bg-gradient-to-r from-purple-600 to-blue-600 text-white font-semibold rounded-full hover:from-purple-700 hover:to-blue-700 transform hover:scale-105 transition-all duration-200 shadow-lg"
+								>
+									Explore top books
+								</Link>
+							) : (
+								<Link
+									to="/login"
+									className="inline-flex items-center justify-center px-8 py-4 bg-gradient-to-r from-purple-600 to-blue-600 text-white font-semibold rounded-full hover:from-purple-700 hover:to-blue-700 transform hover:scale-105 transition-all duration-200 shadow-lg"
+								>
+									Sign up
+								</Link>
+							)}
 						</div>
 					</div>
 				</div>
