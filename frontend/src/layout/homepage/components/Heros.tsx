@@ -1,10 +1,12 @@
 import { useAuth0 } from "@auth0/auth0-react"
-import { Link } from "react-router-dom"
+import { Link } from "react-router"
+import { useLoginModal } from "../../../auth/LoginModalContext"
 import img2 from "./../../../Images/PublicImages/image-2.jpg"
 import img1 from "./../../../Images/PublicImages/image-4.jpg"
 
 export default function Heros() {
 	const { isAuthenticated, isLoading } = useAuth0()
+	const { openLoginModal } = useLoginModal()
 
 	return (
 		<section className="py-16 bg-white">
@@ -37,12 +39,12 @@ export default function Heros() {
 									Explore top books
 								</Link>
 							) : (
-								<Link
-									to="/login"
+								<button
+									onClick={openLoginModal}
 									className="inline-flex items-center justify-center px-8 py-4 bg-gradient-to-r from-purple-600 to-blue-600 text-white font-semibold rounded-full hover:from-purple-700 hover:to-blue-700 transform hover:scale-105 transition-all duration-200 shadow-lg"
 								>
 									Sign up
-								</Link>
+								</button>
 							)}
 						</div>
 					</div>
