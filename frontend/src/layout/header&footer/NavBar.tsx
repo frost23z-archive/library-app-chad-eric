@@ -4,6 +4,7 @@ import type { IconType } from "react-icons"
 import { FaBars, FaHome, FaSearch, FaSignOutAlt, FaTimes, FaUser } from "react-icons/fa"
 import { LuLibrary } from "react-icons/lu"
 import { NavLink } from "react-router"
+import { useLoginModal } from "../../auth/LoginModalContext"
 import { InlineSpinner } from "../../utils/LoadingSpinner"
 
 interface NavLinkItem {
@@ -14,20 +15,13 @@ interface NavLinkItem {
 
 export default function NavBar() {
 	const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false)
-	const { isAuthenticated, isLoading, loginWithPopup, logout } = useAuth0()
+	const { isAuthenticated, isLoading, logout } = useAuth0()
+	const { openLoginModal } = useLoginModal()
 
 	const navLinks: NavLinkItem[] = [
 		{ to: "/", icon: FaHome, label: "Home" },
 		{ to: "/search", icon: FaSearch, label: "Search Books" }
 	]
-
-	const handleLogin = async () => {
-		try {
-			await loginWithPopup()
-		} catch (error) {
-			console.error("Login failed:", error)
-		}
-	}
 
 	const handleLogout = () => {
 		logout({
@@ -102,7 +96,7 @@ export default function NavBar() {
 							</>
 						) : (
 							<button
-								onClick={handleLogin}
+								onClick={openLoginModal}
 								className="border border-gray-300 text-gray-300 hover:bg-white hover:text-gray-900 px-4 py-2 rounded transition-colors flex items-center space-x-2"
 							>
 								<FaUser className="w-4 h-4" />
@@ -155,7 +149,7 @@ export default function NavBar() {
 						) : (
 							<button
 								onClick={() => {
-									handleLogin()
+									openLoginModal()
 									setIsMenuOpen(false)
 								}}
 								className="border border-gray-300 text-gray-300 hover:bg-white hover:text-gray-900 px-4 py-2 rounded transition-colors mt-4 flex items-center justify-center space-x-2"
