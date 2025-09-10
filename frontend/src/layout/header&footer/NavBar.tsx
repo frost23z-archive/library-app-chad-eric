@@ -15,8 +15,9 @@ interface NavLinkItem {
 
 export default function NavBar() {
 	const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false)
-	const { isAuthenticated, isLoading, logout } = useAuth0()
+	const { isAuthenticated, isLoading, logout, user } = useAuth0()
 	const { openLoginModal } = useLoginModal()
+	console.log("User:", user)
 
 	const navLinks: NavLinkItem[] = [
 		{ to: "/", icon: FaHome, label: "Home" },
