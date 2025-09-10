@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.Data;
 import org.hibernate.annotations.CreationTimestamp;
 
+import java.math.BigDecimal;
 import java.util.Date;
 
 @Entity
@@ -12,22 +13,21 @@ import java.util.Date;
 public class Review {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id")
     private Long id;
 
-    @Column(name = "user_email")
+    @Column(length = 50)
     private String userEmail;
 
-    @Column(name = "date")
     @CreationTimestamp
+    @Column(updatable = false, insertable = false)
     private Date date;
 
-    @Column(name = "rating")
-    private double rating;
+    @Column(precision = 3, scale = 2, nullable = true)
+    private BigDecimal rating;
 
-    @Column(name = "book_id")
-    private Long bookId;
+    @ManyToOne(fetch = FetchType.LAZY)
+    private Book book;
 
-    @Column(name = "review_description")
+    @Column(columnDefinition = "TEXT")
     private String reviewDescription;
 }

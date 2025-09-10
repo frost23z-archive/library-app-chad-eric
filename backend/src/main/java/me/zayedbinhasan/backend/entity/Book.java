@@ -5,31 +5,29 @@ import lombok.Data;
 
 @Entity
 @Data
-@Table(name = "book")
 public class Book {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id")
     private Long id;
 
-    @Column(name = "title")
+    @Column(length = 50, nullable = false)
     private String title;
 
-    @Column(name = "author")
+    @Column(length = 50)
     private String author;
 
-    @Column(name = "description")
+    @Column(columnDefinition = "TEXT")
     private String description;
 
-    @Column(name = "copies")
+    @Column(nullable = true)
     private int copies;
 
-    @Column(name = "copies_available")
+    @Column(nullable = true)
     private int copiesAvailable;
 
-    @Column(name = "category")
+    @Column(length = 15)
     private String category;
 
-    @Column(name = "img")
+    @Column(columnDefinition = "TEXT")
     private String img;
 }
