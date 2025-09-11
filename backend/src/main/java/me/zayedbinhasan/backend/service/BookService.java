@@ -4,6 +4,7 @@ import me.zayedbinhasan.backend.dao.BookRepository;
 import me.zayedbinhasan.backend.dao.CheckoutRepository;
 import me.zayedbinhasan.backend.entity.Book;
 import me.zayedbinhasan.backend.entity.Checkout;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -18,6 +19,7 @@ public class BookService {
 
     private final CheckoutRepository checkoutRepository;
 
+    @Autowired
     public BookService(BookRepository bookRepository, CheckoutRepository checkoutRepository) {
         this.bookRepository = bookRepository;
         this.checkoutRepository = checkoutRepository;
