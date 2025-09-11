@@ -13,10 +13,10 @@ public class History {
     @Column(length = 50)
     private String userEmail;
 
-    @Column(length = 30, updatable = false)
+    @Column(length = 10, updatable = false)
     private String checkoutDate;
 
-    @Column(length = 30)
+    @Column(length = 10)
     private String returnedDate;
 
     @Column(length = 50)
