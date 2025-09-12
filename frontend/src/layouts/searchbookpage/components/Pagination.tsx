@@ -6,7 +6,7 @@ interface PaginationProps {
 	paginate: (pageNumber: number) => void
 }
 
-export const Pagination: React.FC<PaginationProps> = ({ currentPage, totalPages, paginate }) => {
+export const Pagination = ({ currentPage, totalPages, paginate }: PaginationProps) => {
 	// Optimized page number generation
 	const getPageNumbers = (): number[] => {
 		const pageNumbers: number[] = []

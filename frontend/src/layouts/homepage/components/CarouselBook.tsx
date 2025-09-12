@@ -1,5 +1,5 @@
 import { Link } from "react-router"
-import bookImg from "./../../../Images/BooksImages/new-book-0.png"
+import bookImg from "../../../assets/images/BooksImages/new-book-0.png"
 import type BookModel from "../../../models/BookModel"
 
 interface CarouselBookProps {

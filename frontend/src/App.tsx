@@ -1,13 +1,9 @@
 import { Outlet } from "react-router"
 import "./App.css"
-import LoginModal from "./auth/LoginModal"
-import { LoginModalProvider, useLoginModal } from "./auth/LoginModalContext"
-import Footer from "./layout/header&footer/Footer"
-import NavBar from "./layout/header&footer/NavBar"
+import Footer from "./components/layout/Footer"
+import NavBar from "./components/layout/NavBar"
 
-function AppContent() {
-	const { isLoginModalOpen, closeLoginModal } = useLoginModal()
-
+export default function App() {
 	return (
 		<div className="min-h-screen flex flex-col">
 			<NavBar />
@@ -15,15 +11,6 @@ function AppContent() {
 				<Outlet />
 			</main>
 			<Footer />
-			<LoginModal isOpen={isLoginModalOpen} onClose={closeLoginModal} />
 		</div>
-	)
-}
-
-export default function App() {
-	return (
-		<LoginModalProvider>
-			<AppContent />
-		</LoginModalProvider>
 	)
 }

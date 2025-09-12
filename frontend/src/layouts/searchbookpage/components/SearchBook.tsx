@@ -1,9 +1,9 @@
 import { Link } from "react-router"
-import bookImg from "../../../Images/BooksImages/new-book-0.png"
+import bookImg from "../../../assets/images/BooksImages/new-book-0.png"
 import type BookModel from "../../../models/BookModel"
 import { getCategoryDisplayName } from "../../../utils/categoryUtils"
 
-export const SearchBook: React.FC<{ book: BookModel }> = ({ book }) => {
+export const SearchBook = ({ book }: { book: BookModel }) => {
 	const displayImage = book.img || bookImg
 
 	return (

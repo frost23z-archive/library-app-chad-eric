@@ -1,0 +1,131 @@
+import { createContext, type ReactNode, useContext, useEffect, useState } from "react"
+import type {
+	AuthContextType,
+	LoginRequest,
+	LoginResponse,
+	RegisterRequest,
+	User
+} from "../../types/auth"
+
+const AuthContext = createContext<AuthContextType | undefined>(undefined)
+
+const API_BASE_URL = "http://localhost:8080"
+
+export function AuthProvider({ children }: { children: ReactNode }) {
+	const [user, setUser] = useState<User | null>(null)
+	const [token, setToken] = useState<string | null>(null)
+
+	useEffect(() => {
+		// Check for existing token on mount
+		const savedToken = localStorage.getItem("auth_token")
+		if (savedToken) {
+			setToken(savedToken)
+			// Validate token and get user info
+			validateToken(savedToken)
+		}
+	}, [])
+
+	const validateToken = async (token: string) => {
+		try {
+			const response = await fetch(`${API_BASE_URL}/api/user/profile`, {
+				headers: {
+					Authorization: `Bearer ${token}`,
+					"Content-Type": "application/json"
+				}
+			})
+
+			if (response.ok) {
+				const userData = await response.json()
+				setUser(userData)
+			} else {
+				// Token is invalid
+				localStorage.removeItem("auth_token")
+				setToken(null)
+			}
+		} catch (error) {
+			console.error("Token validation failed:", error)
+			localStorage.removeItem("auth_token")
+			setToken(null)
+		}
+	}
+
+	const login = async (request: LoginRequest) => {
+		try {
+			const response = await fetch(`${API_BASE_URL}/api/auth/login`, {
+				method: "POST",
+				headers: {
+					"Content-Type": "application/json"
+				},
+				body: JSON.stringify(request)
+			})
+
+			if (!response.ok) {
+				const errorText = await response.text()
+				throw new Error(errorText || "Login failed")
+			}
+
+			const data: LoginResponse = await response.json()
+			const { token: authToken, user: userData } = data
+
+			setToken(authToken)
+			setUser(userData)
+			localStorage.setItem("auth_token", authToken)
+		} catch (error) {
+			console.error("Login error:", error)
+			throw error
+		}
+	}
+
+	const register = async (request: RegisterRequest) => {
+		try {
+			const response = await fetch(`${API_BASE_URL}/api/register`, {
+				method: "POST",
+				headers: {
+					"Content-Type": "application/json"
+				},
+				body: JSON.stringify(request)
+			})
+
+			if (!response.ok) {
+				const errorText = await response.text()
+				throw new Error(errorText || "Registration failed")
+			}
+
+			// Registration successful, user can now login
+		} catch (error) {
+			console.error("Registration error:", error)
+			throw error
+		}
+	}
+
+	const logout = () => {
+		setUser(null)
+		setToken(null)
+		localStorage.removeItem("auth_token")
+	}
+
+	const isAuthenticated = !!user && !!token
+
+	return (
+		<AuthContext.Provider
+			value={{
+				user,
+				isAuthenticated,
+				login,
+				register,
+				logout,
+				token
+			}}
+		>
+			{children}
+		</AuthContext.Provider>
+	)
+}
+
+export function useAuth() {
+	const context = useContext(AuthContext)
+	if (context === undefined) {
+		throw new Error("useAuth must be used within an AuthProvider")
+	}
+	return context
+}

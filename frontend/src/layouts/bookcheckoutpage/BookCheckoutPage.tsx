@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
 import { useParams } from "react-router"
-import defaultBookImage from "../../Images/BooksImages/new-book-0.png"
+import defaultBookImage from "../../assets/images/BooksImages/new-book-0.png"
 import type BookModel from "../../models/BookModel"
 import type ReviewModel from "../../models/ReviewModel"
 import LoadingSpinner from "../../utils/LoadingSpinner"

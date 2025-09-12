@@ -1,9 +1,11 @@
 import type { RouteObject } from "react-router"
 import { createBrowserRouter } from "react-router"
 import App from "./App"
-import { BookCheckoutPage } from "./layout/bookcheckoutpage/BookCheckoutPage"
-import HomePage from "./layout/homepage/Homepage"
-import { SearchBooksPage } from "./layout/searchbookpage/SearchBooksPage"
+import { BookCheckoutPage } from "./layouts/bookcheckoutpage/BookCheckoutPage"
+import HomePage from "./layouts/homepage/Homepage"
+import { SearchBooksPage } from "./layouts/searchbookpage/SearchBooksPage"
+import LoginPage from "./pages/auth/LoginPage"
+import RegisterPage from "./pages/auth/RegisterPage"
 
 export const routes: RouteObject[] = [
 	{
@@ -21,6 +23,14 @@ export const routes: RouteObject[] = [
 			{
 				path: "checkout/:bookId",
 				element: <BookCheckoutPage />
+			},
+			{
+				path: "login",
+				element: <LoginPage />
+			},
+			{
+				path: "register",
+				element: <RegisterPage />
 			}
 		]
 	}

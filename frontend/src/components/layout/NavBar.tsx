@@ -1,11 +1,9 @@
-import { useAuth0 } from "@auth0/auth0-react"
 import { useState } from "react"
 import type { IconType } from "react-icons"
-import { FaBars, FaHome, FaSearch, FaSignOutAlt, FaTimes, FaUser } from "react-icons/fa"
+import { FaBars, FaHome, FaSearch, FaSignOutAlt, FaTimes, FaUser, FaUserPlus } from "react-icons/fa"
 import { LuLibrary } from "react-icons/lu"
 import { NavLink } from "react-router"
-import { useLoginModal } from "../../auth/LoginModalContext"
-import { InlineSpinner } from "../../utils/LoadingSpinner"
+import { useAuth } from "../../services/auth/AuthContext"
 
 interface NavLinkItem {
 	to: string
@@ -15,9 +13,7 @@ interface NavLinkItem {
 
 export default function NavBar() {
 	const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false)
-	const { isAuthenticated, isLoading, logout, user } = useAuth0()
-	const { openLoginModal } = useLoginModal()
-	console.log("User:", user)
+	const { isAuthenticated, logout, user } = useAuth()
 
 	const navLinks: NavLinkItem[] = [
 		{ to: "/", icon: FaHome, label: "Home" },
@@ -25,11 +21,8 @@ export default function NavBar() {
 	]
 
 	const handleLogout = () => {
-		logout({
-			logoutParams: {
-				returnTo: window.location.origin
-			}
-		})
+		logout()
+		setIsMenuOpen(false)
 	}
 
 	return (
@@ -81,12 +74,11 @@ export default function NavBar() {
 						))}
 
 						{/* Auth section */}
-						{isLoading ? (
-							<div className="flex items-center px-4 py-2">
-								<InlineSpinner size="sm" className="text-gray-300" />
-							</div>
-						) : isAuthenticated ? (
-							<>
+						{isAuthenticated ? (
+							<div className="flex items-center space-x-4">
+								<span className="text-gray-300 text-sm">
+									Welcome, {user?.username}
+								</span>
 								<button
 									onClick={handleLogout}
 									className="border border-gray-300 text-gray-300 hover:bg-white hover:text-gray-900 px-4 py-2 rounded transition-colors flex items-center space-x-2"
@@ -94,15 +86,24 @@ export default function NavBar() {
 									<FaSignOutAlt className="w-4 h-4" />
 									<span>Logout</span>
 								</button>
-							</>
+							</div>
 						) : (
-							<button
-								onClick={openLoginModal}
-								className="border border-gray-300 text-gray-300 hover:bg-white hover:text-gray-900 px-4 py-2 rounded transition-colors flex items-center space-x-2"
-							>
-								<FaUser className="w-4 h-4" />
-								<span>Login</span>
-							</button>
+							<div className="flex items-center space-x-2">
+								<NavLink
+									to="/login"
+									className="border border-gray-300 text-gray-300 hover:bg-white hover:text-gray-900 px-4 py-2 rounded transition-colors flex items-center space-x-2"
+								>
+									<FaUser className="w-4 h-4" />
+									<span>Login</span>
+								</NavLink>
+								<NavLink
+									to="/register"
+									className="bg-white text-gray-900 hover:bg-gray-100 px-4 py-2 rounded transition-colors flex items-center space-x-2"
+								>
+									<FaUserPlus className="w-4 h-4" />
+									<span>Sign Up</span>
+								</NavLink>
+							</div>
 						)}
 					</div>
 				</div>
@@ -129,35 +130,38 @@ export default function NavBar() {
 						))}
 
 						{/* Mobile auth section */}
-						{isLoading ? (
-							<div className="text-gray-300 py-2 text-center flex items-center justify-center">
-								<InlineSpinner size="sm" className="text-gray-300" />
-								<span className="ml-2">Loading...</span>
-							</div>
-						) : isAuthenticated ? (
-							<>
+						{isAuthenticated ? (
+							<div className="space-y-2 pt-2 border-t border-gray-700">
+								<div className="text-gray-300 text-sm text-center py-2">
+									Welcome, {user?.username}
+								</div>
 								<button
-									onClick={() => {
-										handleLogout()
-										setIsMenuOpen(false)
-									}}
+									onClick={handleLogout}
 									className="w-full border border-gray-300 text-gray-300 hover:bg-white hover:text-gray-900 px-4 py-2 rounded transition-colors flex items-center justify-center space-x-2"
 								>
 									<FaSignOutAlt className="w-4 h-4" />
 									<span>Logout</span>
 								</button>
-							</>
+							</div>
 						) : (
-							<button
-								onClick={() => {
-									openLoginModal()
-									setIsMenuOpen(false)
-								}}
-								className="border border-gray-300 text-gray-300 hover:bg-white hover:text-gray-900 px-4 py-2 rounded transition-colors mt-4 flex items-center justify-center space-x-2"
-							>
-								<FaUser className="w-4 h-4" />
-								<span>Login</span>
-							</button>
+							<div className="space-y-2 pt-2 border-t border-gray-700">
+								<NavLink
+									to="/login"
+									onClick={() => setIsMenuOpen(false)}
+									className="w-full border border-gray-300 text-gray-300 hover:bg-white hover:text-gray-900 px-4 py-2 rounded transition-colors flex items-center justify-center space-x-2"
+								>
+									<FaUser className="w-4 h-4" />
+									<span>Login</span>
+								</NavLink>
+								<NavLink
+									to="/register"
+									onClick={() => setIsMenuOpen(false)}
+									className="w-full bg-white text-gray-900 hover:bg-gray-100 px-4 py-2 rounded transition-colors flex items-center justify-center space-x-2"
+								>
+									<FaUserPlus className="w-4 h-4" />
+									<span>Sign Up</span>
+								</NavLink>
+							</div>
 						)}
 					</div>
 				)}

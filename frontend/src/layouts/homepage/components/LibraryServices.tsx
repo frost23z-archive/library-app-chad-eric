@@ -1,11 +1,9 @@
-import { useAuth0 } from "@auth0/auth0-react"
 import { Link } from "react-router"
-import { useLoginModal } from "../../../auth/LoginModalContext"
-import img3 from "./../../../Images/PublicImages/image-3.jpg"
+import img3 from "../../../assets/images/PublicImages/image-3.jpg"
+import { useAuth } from "../../../services/auth/AuthContext"
 
 export default function LibraryServices() {
-	const { isAuthenticated, isLoading } = useAuth0()
-	const { openLoginModal } = useLoginModal()
+	const { isAuthenticated } = useAuth()
 
 	return (
 		<section className="py-16 bg-gradient-to-br from-purple-50 to-blue-50">
@@ -41,7 +39,7 @@ export default function LibraryServices() {
 								</div>
 
 								<div className="flex flex-col sm:flex-row gap-4">
-									{isLoading ? null : isAuthenticated ? (
+									{isAuthenticated ? (
 										<Link
 											to="/messages"
 											className="inline-flex items-center justify-center px-8 py-4 bg-gradient-to-r from-purple-600 to-blue-600 text-white font-semibold rounded-full hover:from-purple-700 hover:to-blue-700 transform hover:scale-105 transition-all duration-200 shadow-lg"
@@ -49,12 +47,12 @@ export default function LibraryServices() {
 											Library Services
 										</Link>
 									) : (
-										<button
-											onClick={openLoginModal}
+										<Link
+											to="/register"
 											className="inline-flex items-center justify-center px-8 py-4 bg-gradient-to-r from-purple-600 to-blue-600 text-white font-semibold rounded-full hover:from-purple-700 hover:to-blue-700 transform hover:scale-105 transition-all duration-200 shadow-lg"
 										>
 											Sign up
-										</button>
+										</Link>
 									)}
 									<a
 										href="#"
