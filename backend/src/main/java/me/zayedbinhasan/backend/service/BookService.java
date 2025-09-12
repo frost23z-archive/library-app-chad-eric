@@ -35,6 +35,11 @@ public class BookService {
             throw new Exception("Book doesn't exist or already checked out by user");
         }
 
+        int currentLoansCount = checkoutRepository.findBooksByUserEmail(userEmail).size();
+        if (currentLoansCount >= 5) {
+            throw new Exception("User has reached the maximum limit of 5 books checked out");
+        }
+
         book.get().setCopiesAvailable(book.get().getCopiesAvailable() - 1);
         bookRepository.save(book.get());
 

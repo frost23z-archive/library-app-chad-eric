@@ -7,7 +7,7 @@ import type { LoginRequest } from "../../types/auth"
 
 const LoginPage = () => {
 	const [formData, setFormData] = useState<LoginRequest>({
-		username: "", // This field will handle both username and email
+		usernameOrEmail: "",
 		password: ""
 	})
 	const [showPassword, setShowPassword] = useState(false)
@@ -76,19 +76,19 @@ const LoginPage = () => {
 
 						<div>
 							<label
-								htmlFor="username"
+								htmlFor="usernameOrEmail"
 								className="block text-sm font-medium text-gray-700 mb-2"
 							>
 								Username or Email
 							</label>
 							<input
-								id="username"
-								name="username"
+								id="usernameOrEmail"
+								name="usernameOrEmail"
 								type="text"
 								required
 								className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-colors"
 								placeholder="Enter your username or email"
-								value={formData.username}
+								value={formData.usernameOrEmail}
 								onChange={handleInputChange}
 							/>
 						</div>

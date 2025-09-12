@@ -14,6 +14,7 @@ const API_BASE_URL = "http://localhost:8080"
 export function AuthProvider({ children }: { children: ReactNode }) {
 	const [user, setUser] = useState<User | null>(null)
 	const [token, setToken] = useState<string | null>(null)
+	const [currentLoansCount, setCurrentLoansCount] = useState<number>(0)
 
 	useEffect(() => {
 		// Check for existing token on mount
@@ -37,6 +38,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 			if (response.ok) {
 				const userData = await response.json()
 				setUser(userData)
+				// Fetch current loans count for existing valid token
+				await fetchCurrentLoansCount(token)
 			} else {
 				// Token is invalid
 				localStorage.removeItem("auth_token")
@@ -46,6 +49,81 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 			console.error("Token validation failed:", error)
 			localStorage.removeItem("auth_token")
 			setToken(null)
+		}
+	}
+
+	const fetchCurrentLoansCount = async (authToken: string) => {
+		try {
+			const response = await fetch(`${API_BASE_URL}/api/books/secure/currentloans/count`, {
+				headers: {
+					Authorization: `Bearer ${authToken}`,
+					"Content-Type": "application/json"
+				}
+			})
+
+			if (response.ok) {
+				const count = await response.json()
+				setCurrentLoansCount(count)
+			}
+		} catch (error) {
+			console.error("Failed to fetch current loans count:", error)
+		}
+	}
+
+	const refreshCurrentLoansCount = async () => {
+		if (token) {
+			await fetchCurrentLoansCount(token)
+		}
+	}
+
+	const checkoutBook = async (bookId: number): Promise<boolean> => {
+		if (!token) {
+			throw new Error("Authentication required")
+		}
+
+		try {
+			const response = await fetch(`${API_BASE_URL}/api/books/secure/checkout?bookId=${bookId}`, {
+				method: "PUT",
+				headers: {
+					Authorization: `Bearer ${token}`,
+					"Content-Type": "application/json"
+				}
+			})
+
+			if (response.ok) {
+				// Refresh loans count after successful checkout
+				await fetchCurrentLoansCount(token)
+				return true
+			} else {
+				const errorText = await response.text()
+				throw new Error(errorText || "Checkout failed")
+			}
+		} catch (error) {
+			console.error("Checkout error:", error)
+			throw error
+		}
+	}
+
+	const checkIfBookCheckedOut = async (bookId: number): Promise<boolean> => {
+		if (!token) {
+			return false
+		}
+
+		try {
+			const response = await fetch(`${API_BASE_URL}/api/books/secure/ischeckedout/byuser?bookId=${bookId}`, {
+				headers: {
+					Authorization: `Bearer ${token}`,
+					"Content-Type": "application/json"
+				}
+			})
+
+			if (response.ok) {
+				return await response.json()
+			}
+			return false
+		} catch (error) {
+			console.error("Check checkout status error:", error)
+			return false
 		}
 	}
 
@@ -70,6 +148,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 			setToken(authToken)
 			setUser(userData)
 			localStorage.setItem("auth_token", authToken)
+			
+			// Fetch current loans count after successful login
+			await fetchCurrentLoansCount(authToken)
 		} catch (error) {
 			console.error("Login error:", error)
 			throw error
@@ -101,6 +182,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 	const logout = () => {
 		setUser(null)
 		setToken(null)
+		setCurrentLoansCount(0)
 		localStorage.removeItem("auth_token")
 	}
 
@@ -114,7 +196,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 				login,
 				register,
 				logout,
-				token
+				token,
+				currentLoansCount,
+				refreshCurrentLoansCount,
+				checkoutBook,
+				checkIfBookCheckedOut
 			}}
 		>
 			{children}

@@ -6,7 +6,7 @@ export interface User {
 }
 
 export interface LoginRequest {
-	username: string // Can be username or email
+	usernameOrEmail: string
 	password: string
 }
 
@@ -26,8 +26,12 @@ export interface LoginResponse {
 export interface AuthContextType {
 	user: User | null
 	token: string | null
+	currentLoansCount: number
 	login: (request: LoginRequest) => Promise<void>
 	register: (request: RegisterRequest) => Promise<void>
 	logout: () => void
 	isAuthenticated: boolean
+	refreshCurrentLoansCount: () => Promise<void>
+	checkoutBook: (bookId: number) => Promise<boolean>
+	checkIfBookCheckedOut: (bookId: number) => Promise<boolean>
 }
