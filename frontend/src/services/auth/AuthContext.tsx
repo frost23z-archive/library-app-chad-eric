@@ -82,13 +82,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 		}
 
 		try {
-			const response = await fetch(`${API_BASE_URL}/api/books/secure/checkout?bookId=${bookId}`, {
-				method: "PUT",
-				headers: {
-					Authorization: `Bearer ${token}`,
-					"Content-Type": "application/json"
+			const response = await fetch(
+				`${API_BASE_URL}/api/books/secure/checkout?bookId=${bookId}`,
+				{
+					method: "PUT",
+					headers: {
+						Authorization: `Bearer ${token}`,
+						"Content-Type": "application/json"
+					}
 				}
-			})
+			)
 
 			if (response.ok) {
 				// Refresh loans count after successful checkout
@@ -110,12 +113,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 		}
 
 		try {
-			const response = await fetch(`${API_BASE_URL}/api/books/secure/ischeckedout/byuser?bookId=${bookId}`, {
-				headers: {
-					Authorization: `Bearer ${token}`,
-					"Content-Type": "application/json"
+			const response = await fetch(
+				`${API_BASE_URL}/api/books/secure/ischeckedout/byuser?bookId=${bookId}`,
+				{
+					headers: {
+						Authorization: `Bearer ${token}`,
+						"Content-Type": "application/json"
+					}
 				}
-			})
+			)
 
 			if (response.ok) {
 				return await response.json()
@@ -148,7 +154,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 			setToken(authToken)
 			setUser(userData)
 			localStorage.setItem("auth_token", authToken)
-			
+
 			// Fetch current loans count after successful login
 			await fetchCurrentLoansCount(authToken)
 		} catch (error) {

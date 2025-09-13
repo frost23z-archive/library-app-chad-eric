@@ -18,10 +18,10 @@ export default function CheckoutAndReviewBox(props: { book: BookModel | undefine
 
 	const handleCheckout = async () => {
 		if (!props.book?.id) return
-		
+
 		setIsLoading(true)
 		setCheckoutError("")
-		
+
 		try {
 			await checkoutBook(props.book.id)
 			setIsCheckedOut(true)
@@ -91,12 +91,13 @@ export default function CheckoutAndReviewBox(props: { book: BookModel | undefine
 	}
 
 	return (
-		<div className="bg-white rounded-lg shadow-lg p-6 w-full h-fit sticky top-6">
+		<div className="bg-white rounded-lg shadow-lg p-6 w-full">
 			<div className="space-y-4">
 				<div>
 					{isAuthenticated ? (
 						<p className="text-gray-700 font-medium mb-4">
-							<span className="font-bold">{currentLoansCount}/5</span> books checked out
+							<span className="font-bold">{currentLoansCount}/5</span> books checked
+							out
 						</p>
 					) : (
 						<p className="text-gray-700 font-medium mb-4">

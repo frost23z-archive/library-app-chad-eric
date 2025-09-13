@@ -25,7 +25,7 @@ export default function LatestReviews(props: {
 
 					<div className="mt-6 sm:mt-8">
 						<Link
-							to="#"
+							to={props.bookId ? `/reviews/${props.bookId}` : "#"}
 							className="inline-flex items-center px-4 sm:px-6 py-2 sm:py-3 bg-purple-600 hover:bg-purple-700 text-white font-semibold rounded-lg transition-colors duration-200 shadow-md hover:shadow-lg text-sm sm:text-base"
 						>
 							Read all reviews

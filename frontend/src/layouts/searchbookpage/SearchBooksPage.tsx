@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from "react"
 import { FaChevronDown, FaSearch } from "react-icons/fa"
+import { Pagination } from "../../components/Pagination"
 import type BookModel from "../../models/BookModel"
 import { getCategoryDisplayNames } from "../../utils/categoryUtils"
 import ErrorMessage from "../../utils/ErrorMessage"
 import LoadingSpinner from "../../utils/LoadingSpinner"
 import { buildSearchUrl, getNoResultsTitle, getSearchResultTitle } from "../../utils/searchUtils"
-import { Pagination } from "./components/Pagination"
 import { SearchBook } from "./components/SearchBook"
 
 export const SearchBooksPage = () => {

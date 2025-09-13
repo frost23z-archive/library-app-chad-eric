@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react"
 import { useParams } from "react-router"
 import defaultBookImage from "../../assets/images/BooksImages/new-book-0.png"
+import ReviewSection from "../../components/ReviewSection"
 import type BookModel from "../../models/BookModel"
 import type ReviewModel from "../../models/ReviewModel"
+import { ReviewService } from "../../services/ReviewService"
 import LoadingSpinner from "../../utils/LoadingSpinner"
 import StarsReview from "../../utils/StarsReview"
 import CheckoutAndReviewBox from "./components/CheckoutAndReviewBox"
@@ -55,47 +57,37 @@ export const BookCheckoutPage = () => {
 	// Fetch reviews
 	useEffect(() => {
 		const fetchBookReviews = async () => {
-			const reviewUrl: string = `http://localhost:8080/api/reviews/search/findByBookId?bookId=${bookId}`
+			if (!bookId) return
 
-			const responseReviews = await fetch(reviewUrl)
+			try {
+				const data = await ReviewService.getReviews(Number(bookId), 0, 50)
+				const loadedReviews: ReviewModel[] = data.content.map(r => ({
+					id: r.id,
+					userEmail: r.userEmail,
+					date: r.date,
+					rating: r.rating,
+					book_id: r.bookId,
+					reviewDescription: r.reviewDescription
+				}))
 
-			if (!responseReviews.ok) {
-				throw new Error("Something went wrong!")
+				if (loadedReviews.length > 0) {
+					const totalRating = loadedReviews.reduce(
+						(sum, review) => sum + review.rating,
+						0
+					)
+					const averageRating = (
+						Math.round((totalRating / loadedReviews.length) * 2) / 2
+					).toFixed(1)
+					setTotalStars(Number(averageRating))
+				}
+
+				setReviews(loadedReviews)
+			} catch (error: any) {
+				setHttpError(error.message)
 			}
-
-			const responseJsonReviews = await responseReviews.json()
-
-			const responseData = responseJsonReviews._embedded.reviews
-
-			const loadedReviews: ReviewModel[] = []
-
-			let weightedStarReviews: number = 0
-
-			for (const key in responseData) {
-				loadedReviews.push({
-					id: responseData[key].id,
-					userEmail: responseData[key].userEmail,
-					date: responseData[key].date,
-					rating: responseData[key].rating,
-					book_id: responseData[key].bookId,
-					reviewDescription: responseData[key].reviewDescription
-				})
-				weightedStarReviews = weightedStarReviews + responseData[key].rating
-			}
-
-			if (loadedReviews) {
-				const round = (
-					Math.round((weightedStarReviews / loadedReviews.length) * 2) / 2
-				).toFixed(1)
-				setTotalStars(Number(round))
-			}
-
-			setReviews(loadedReviews)
 		}
 
-		fetchBookReviews().catch((error: any) => {
-			setHttpError(error.message)
-		})
+		fetchBookReviews()
 	}, [bookId])
 
 	if (isLoading) {
@@ -169,7 +161,15 @@ export const BookCheckoutPage = () => {
 
 						{/* Checkout Box */}
 						<div className="col-span-3">
-							<CheckoutAndReviewBox book={book} />
+							<div className="sticky top-6 space-y-6 max-h-[calc(100vh-3rem)] overflow-y-auto">
+								<CheckoutAndReviewBox book={book} />
+								{book?.id && (
+									<ReviewSection
+										bookId={book.id}
+										onReviewSubmitted={() => window.location.reload()}
+									/>
+								)}
+							</div>
 						</div>
 					</div>
 				</div>
@@ -213,8 +213,14 @@ export const BookCheckoutPage = () => {
 					</div>
 
 					{/* Checkout Box */}
-					<div>
+					<div className="space-y-6">
 						<CheckoutAndReviewBox book={book} />
+						{book?.id && (
+							<ReviewSection
+								bookId={book.id}
+								onReviewSubmitted={() => window.location.reload()}
+							/>
+						)}
 					</div>
 				</div>
 

@@ -6,6 +6,7 @@ import HomePage from "./layouts/homepage/Homepage"
 import { SearchBooksPage } from "./layouts/searchbookpage/SearchBooksPage"
 import LoginPage from "./pages/auth/LoginPage"
 import RegisterPage from "./pages/auth/RegisterPage"
+import ReviewsPage from "./pages/reviews/ReviewsPage"
 
 export const routes: RouteObject[] = [
 	{
@@ -31,6 +32,10 @@ export const routes: RouteObject[] = [
 			{
 				path: "register",
 				element: <RegisterPage />
+			},
+			{
+				path: "reviews/:bookId",
+				element: <ReviewsPage />
 			}
 		]
 	}
