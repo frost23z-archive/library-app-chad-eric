@@ -55,38 +55,38 @@ export const BookCheckoutPage = () => {
 	}, [bookId])
 
 	// Fetch reviews
-	useEffect(() => {
-		const fetchBookReviews = async () => {
-			if (!bookId) return
+	const fetchBookReviews = async () => {
+		if (!bookId) return
 
-			try {
-				const data = await ReviewService.getReviews(Number(bookId), 0, 50)
-				const loadedReviews: ReviewModel[] = data.content.map(r => ({
-					id: r.id,
-					userEmail: r.userEmail,
-					date: r.date,
-					rating: r.rating,
-					book_id: r.bookId,
-					reviewDescription: r.reviewDescription
-				}))
+		try {
+			const data = await ReviewService.getReviews(Number(bookId), 0, 50)
+			const loadedReviews: ReviewModel[] = data.content.map(r => ({
+				id: r.id,
+				userEmail: r.userEmail,
+				date: r.date,
+				rating: r.rating,
+				book_id: r.bookId,
+				reviewDescription: r.reviewDescription
+			}))
 
-				if (loadedReviews.length > 0) {
-					const totalRating = loadedReviews.reduce(
-						(sum, review) => sum + review.rating,
-						0
-					)
-					const averageRating = (
-						Math.round((totalRating / loadedReviews.length) * 2) / 2
-					).toFixed(1)
-					setTotalStars(Number(averageRating))
-				}
-
-				setReviews(loadedReviews)
-			} catch (error: any) {
-				setHttpError(error.message)
+			if (loadedReviews.length > 0) {
+				const totalRating = loadedReviews.reduce(
+					(sum, review) => sum + review.rating,
+					0
+				)
+				const averageRating = (
+					Math.round((totalRating / loadedReviews.length) * 2) / 2
+				).toFixed(1)
+				setTotalStars(Number(averageRating))
 			}
-		}
 
+			setReviews(loadedReviews)
+		} catch (error: any) {
+			setHttpError(error.message)
+		}
+	}
+
+	useEffect(() => {
 		fetchBookReviews()
 	}, [bookId])
 
@@ -114,7 +114,7 @@ export const BookCheckoutPage = () => {
 					<div className="grid grid-cols-12 gap-8">
 						{/* Book Image */}
 						<div className="col-span-3">
-							<div className="sticky top-6">
+							<div className="mb-6">
 								{book?.img ? (
 									<img
 										src={book?.img}
@@ -166,7 +166,11 @@ export const BookCheckoutPage = () => {
 								{book?.id && (
 									<ReviewSection
 										bookId={book.id}
-										onReviewSubmitted={() => window.location.reload()}
+										onReviewSubmitted={() => {
+											fetchBookReviews()
+											// Force a re-render to update review status
+											window.location.reload()
+										}}
 									/>
 								)}
 							</div>
@@ -218,7 +222,11 @@ export const BookCheckoutPage = () => {
 						{book?.id && (
 							<ReviewSection
 								bookId={book.id}
-								onReviewSubmitted={() => window.location.reload()}
+								onReviewSubmitted={() => {
+									fetchBookReviews()
+									// Force a re-render to update review status
+									window.location.reload()
+								}}
 							/>
 						)}
 					</div>

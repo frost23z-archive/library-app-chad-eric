@@ -1,3 +1,4 @@
+import { useState } from "react"
 import { useAuth } from "../services/auth/AuthContext"
 import ReviewForm from "./ReviewForm"
 
@@ -8,6 +9,7 @@ interface ReviewSectionProps {
 
 export default function ReviewSection({ bookId, onReviewSubmitted }: ReviewSectionProps) {
 	const { isAuthenticated } = useAuth()
+	const [refreshKey, setRefreshKey] = useState(0)
 
 	if (!isAuthenticated) {
 		return (
@@ -20,5 +22,18 @@ export default function ReviewSection({ bookId, onReviewSubmitted }: ReviewSecti
 		)
 	}
 
-	return <ReviewForm bookId={bookId} onSubmitted={onReviewSubmitted} />
+	const handleReviewSubmitted = () => {
+		setRefreshKey(prev => prev + 1) // Force refresh of ReviewForm
+		if (onReviewSubmitted) {
+			onReviewSubmitted()
+		}
+	}
+
+	return (
+		<ReviewForm 
+			key={refreshKey}
+			bookId={bookId} 
+			onSubmitted={handleReviewSubmitted} 
+		/>
+	)
 }
