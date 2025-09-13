@@ -1,6 +1,6 @@
 import { useState } from "react"
 import type { IconType } from "react-icons"
-import { FaBars, FaHome, FaSearch, FaSignOutAlt, FaTimes, FaUser, FaUserPlus } from "react-icons/fa"
+import { FaBars, FaBookOpen, FaHome, FaSearch, FaSignOutAlt, FaTimes, FaUser, FaUserPlus } from "react-icons/fa"
 import { LuLibrary } from "react-icons/lu"
 import { NavLink } from "react-router"
 import { useAuth } from "../../services/auth/AuthContext"
@@ -9,6 +9,7 @@ interface NavLinkItem {
 	to: string
 	icon: IconType
 	label: string
+	authRequired?: boolean
 }
 
 export default function NavBar() {
@@ -17,8 +18,11 @@ export default function NavBar() {
 
 	const navLinks: NavLinkItem[] = [
 		{ to: "/", icon: FaHome, label: "Home" },
-		{ to: "/search", icon: FaSearch, label: "Search Books" }
+		{ to: "/search", icon: FaSearch, label: "Search Books" },
+		{ to: "/shelf", icon: FaBookOpen, label: "My Shelf", authRequired: true }
 	]
+
+	const visibleNavLinks = navLinks.filter(link => !link.authRequired || isAuthenticated)
 
 	const handleLogout = () => {
 		logout()
@@ -56,7 +60,7 @@ export default function NavBar() {
 
 					{/* Desktop Navigation */}
 					<div className="hidden md:flex items-center space-x-8">
-						{navLinks.map(({ to, icon: Icon, label }) => (
+						{visibleNavLinks.map(({ to, icon: Icon, label }) => (
 							<NavLink
 								key={label}
 								to={to}
@@ -111,7 +115,7 @@ export default function NavBar() {
 				{/* Mobile menu */}
 				{isMenuOpen && (
 					<div className="md:hidden mt-4 pb-4 border-t border-gray-700 pt-4 space-y-2">
-						{navLinks.map(({ to, icon: Icon, label }) => (
+						{visibleNavLinks.map(({ to, icon: Icon, label }) => (
 							<NavLink
 								key={label}
 								to={to}

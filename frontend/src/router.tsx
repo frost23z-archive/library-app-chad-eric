@@ -4,6 +4,7 @@ import App from "./App"
 import { BookCheckoutPage } from "./layouts/bookcheckoutpage/BookCheckoutPage"
 import HomePage from "./layouts/homepage/Homepage"
 import { SearchBooksPage } from "./layouts/searchbookpage/SearchBooksPage"
+import { ShelfPage } from "./layouts/shelfpage/ShelfPage"
 import LoginPage from "./pages/auth/LoginPage"
 import RegisterPage from "./pages/auth/RegisterPage"
 import ReviewsPage from "./pages/reviews/ReviewsPage"
@@ -24,6 +25,10 @@ export const routes: RouteObject[] = [
 			{
 				path: "checkout/:bookId",
 				element: <BookCheckoutPage />
+			},
+			{
+				path: "shelf",
+				element: <ShelfPage />
 			},
 			{
 				path: "login",

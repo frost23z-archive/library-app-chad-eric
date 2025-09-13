@@ -4,11 +4,14 @@ import me.zayedbinhasan.backend.dao.BookRepository;
 import me.zayedbinhasan.backend.dao.CheckoutRepository;
 import me.zayedbinhasan.backend.entity.Book;
 import me.zayedbinhasan.backend.entity.Checkout;
+import me.zayedbinhasan.backend.model.ShelfCurrentLoansResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -59,5 +62,34 @@ public class BookService {
 
     public int currentLoansCount(String userEmail) {
         return checkoutRepository.findBooksByUserEmail(userEmail).size();
+    }
+
+    public List<ShelfCurrentLoansResponse> currentLoans(String userEmail) throws Exception {
+        List<ShelfCurrentLoansResponse> shelfCurrentLoansResponses = new ArrayList<>();
+        List<Checkout> checkoutList = checkoutRepository.findBooksByUserEmail(userEmail);
+
+        List<Long> bookIds = new ArrayList<>();
+        for (Checkout checkout : checkoutList) {
+            bookIds.add(checkout.getBook().getId());
+        }
+        
+        List<Book> books = bookRepository.findAllByBookIds(bookIds);
+
+        for (Checkout checkout : checkoutList) {
+            Optional<Book> book = books.stream()
+                    .filter(b -> b.getId().equals(checkout.getBook().getId()))
+                    .findFirst();
+            
+            if (book.isPresent()) {
+                // Calculate days left until return date
+                LocalDate returnDate = LocalDate.parse(checkout.getReturnDate());
+                LocalDate currentDate = LocalDate.now();
+                int daysLeft = (int) currentDate.until(returnDate).getDays();
+                
+                shelfCurrentLoansResponses.add(new ShelfCurrentLoansResponse(book.get(), daysLeft));
+            }
+        }
+        
+        return shelfCurrentLoansResponses;
     }
 }
