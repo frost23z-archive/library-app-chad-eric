@@ -28,6 +28,9 @@ public class User {
     @Column(columnDefinition = "TEXT", nullable = false)
     private String password;
 
+    @Column(length = 5, nullable = false)
+    private String role = "USER";
+
     @Column(nullable = false)
     private boolean enabled = true;
 

@@ -3,6 +3,7 @@ export interface User {
 	lastName: string
 	email: string
 	username: string
+	role: string
 }
 
 export interface LoginRequest {
@@ -34,4 +35,5 @@ export interface AuthContextType {
 	refreshCurrentLoansCount: () => Promise<void>
 	checkoutBook: (bookId: number) => Promise<boolean>
 	checkIfBookCheckedOut: (bookId: number) => Promise<boolean>
+	isAdmin: () => boolean
 }

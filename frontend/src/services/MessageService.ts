@@ -1,4 +1,4 @@
-import type { MessageModel } from "../models/MessageModel"
+import type MessageModel from "../models/MessageModel"
 
 const API_BASE_URL = "http://localhost:8080"
 

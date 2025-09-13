@@ -1,4 +1,4 @@
-export interface MessageModel {
+export default interface MessageModel {
 	id: number
 	userEmail: string
 	title: string

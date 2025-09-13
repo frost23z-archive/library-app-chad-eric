@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react"
-import type { MessageModel } from "../models/MessageModel"
+import type MessageModel from "../models/MessageModel"
 import { useAuth } from "../services/auth/AuthContext"
 import { MessageService } from "../services/MessageService"
 

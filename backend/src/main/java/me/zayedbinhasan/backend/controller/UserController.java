@@ -119,4 +119,40 @@ public class UserController {
             return ResponseEntity.badRequest().body("Failed to get user profile");
         }
     }
+
+    @PostMapping("/admin/create")
+    public ResponseEntity<String> createAdmin(@RequestBody RegisterRequest registerRequest) {
+        try {
+            ValidationUtils.ValidationResult validationResult = ValidationUtils.validateRegistrationData(
+                    registerRequest.getFirstName(),
+                    registerRequest.getLastName(),
+                    registerRequest.getEmail(),
+                    registerRequest.getUsername(),
+                    registerRequest.getPassword()
+            );
+
+            if (!validationResult.isValid()) {
+                return ResponseEntity.badRequest().body(String.join("; ", validationResult.getErrors()));
+            }
+
+            // Create admin user
+            User user = userService.createUser(
+                    registerRequest.getFirstName(),
+                    registerRequest.getLastName(),
+                    registerRequest.getEmail(),
+                    registerRequest.getUsername(),
+                    registerRequest.getPassword()
+            );
+
+            // Set admin role
+            user.setRole("ADMIN");
+            userService.saveUser(user);
+
+            return ResponseEntity.ok("Admin created successfully");
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.badRequest().body(e.getMessage());
+        } catch (Exception e) {
+            return ResponseEntity.badRequest().body("Registration failed: " + e.getMessage());
+        }
+    }
 }

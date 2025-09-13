@@ -194,6 +194,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
 	const isAuthenticated = !!user && !!token
 
+	const isAdmin = (): boolean => {
+		return user?.role === "ADMIN"
+	}
+
 	return (
 		<AuthContext.Provider
 			value={{
@@ -206,7 +210,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 				currentLoansCount,
 				refreshCurrentLoansCount,
 				checkoutBook,
-				checkIfBookCheckedOut
+				checkIfBookCheckedOut,
+				isAdmin
 			}}
 		>
 			{children}

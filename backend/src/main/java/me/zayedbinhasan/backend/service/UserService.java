@@ -34,6 +34,14 @@ public class UserService implements UserDetailsService {
     }
 
     public User saveUser(User user) {
+        if (user.getPassword() != null && !user.getPassword().startsWith("$2a$")) {
+            // Only encode if not already encoded
+            user.setPassword(bCryptPasswordEncoder.encode(user.getPassword()));
+        }
+        return userRepository.save(user);
+    }
+
+    private User saveUserWithEncodedPassword(User user) {
         user.setPassword(bCryptPasswordEncoder.encode(user.getPassword()));
         return userRepository.save(user);
     }
@@ -78,7 +86,7 @@ public class UserService implements UserDetailsService {
         user.setUsername(username != null ? username.trim() : null);
         user.setPassword(password);
 
-        return saveUser(user);
+        return saveUserWithEncodedPassword(user);
     }
 
     public UserDTO convertToDTO(User user) {
@@ -89,7 +97,8 @@ public class UserService implements UserDetailsService {
                 user.getFirstName(),
                 user.getLastName(),
                 user.getEmail(),
-                user.getUsername()
+                user.getUsername(),
+                user.getRole()
         );
     }
 
