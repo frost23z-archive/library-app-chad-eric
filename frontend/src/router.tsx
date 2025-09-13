@@ -3,6 +3,7 @@ import { createBrowserRouter } from "react-router"
 import App from "./App"
 import { BookCheckoutPage } from "./layouts/bookcheckoutpage/BookCheckoutPage"
 import HomePage from "./layouts/homepage/Homepage"
+import { MessagesPage } from "./layouts/messagespage/MessagesPage"
 import { SearchBooksPage } from "./layouts/searchbookpage/SearchBooksPage"
 import { ShelfPage } from "./layouts/shelfpage/ShelfPage"
 import LoginPage from "./pages/auth/LoginPage"
@@ -29,6 +30,10 @@ export const routes: RouteObject[] = [
 			{
 				path: "shelf",
 				element: <ShelfPage />
+			},
+			{
+				path: "messages",
+				element: <MessagesPage />
 			},
 			{
 				path: "login",

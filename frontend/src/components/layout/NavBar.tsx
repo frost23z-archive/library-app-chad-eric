@@ -3,6 +3,7 @@ import type { IconType } from "react-icons"
 import {
 	FaBars,
 	FaBookOpen,
+	FaComments,
 	FaHome,
 	FaSearch,
 	FaSignOutAlt,
@@ -28,7 +29,8 @@ export default function NavBar() {
 	const navLinks: NavLinkItem[] = [
 		{ to: "/", icon: FaHome, label: "Home" },
 		{ to: "/search", icon: FaSearch, label: "Search Books" },
-		{ to: "/shelf", icon: FaBookOpen, label: "My Shelf", authRequired: true }
+		{ to: "/shelf", icon: FaBookOpen, label: "My Shelf", authRequired: true },
+		{ to: "/messages", icon: FaComments, label: "Library Services", authRequired: true }
 	]
 
 	const visibleNavLinks = navLinks.filter(link => !link.authRequired || isAuthenticated)
