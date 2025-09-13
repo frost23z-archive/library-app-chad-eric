@@ -29,11 +29,5 @@ export default function ReviewSection({ bookId, onReviewSubmitted }: ReviewSecti
 		}
 	}
 
-	return (
-		<ReviewForm 
-			key={refreshKey}
-			bookId={bookId} 
-			onSubmitted={handleReviewSubmitted} 
-		/>
-	)
+	return <ReviewForm key={refreshKey} bookId={bookId} onSubmitted={handleReviewSubmitted} />
 }

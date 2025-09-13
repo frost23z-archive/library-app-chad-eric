@@ -1,6 +1,15 @@
 import { useState } from "react"
 import type { IconType } from "react-icons"
-import { FaBars, FaBookOpen, FaHome, FaSearch, FaSignOutAlt, FaTimes, FaUser, FaUserPlus } from "react-icons/fa"
+import {
+	FaBars,
+	FaBookOpen,
+	FaHome,
+	FaSearch,
+	FaSignOutAlt,
+	FaTimes,
+	FaUser,
+	FaUserPlus
+} from "react-icons/fa"
 import { LuLibrary } from "react-icons/lu"
 import { NavLink } from "react-router"
 import { useAuth } from "../../services/auth/AuthContext"

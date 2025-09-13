@@ -1,3 +1,4 @@
+import type { HistoryModel } from "../models/HistoryModel"
 import type CurrentLoanModel from "../models/LoanModel"
 
 const API_BASE_URL = "http://localhost:8080"
@@ -29,5 +30,70 @@ export class LoansService {
 			},
 			daysLeft: loan.daysLeft
 		}))
+	}
+
+	static async returnBook(token: string, bookId: number): Promise<string> {
+		const response = await fetch(`${API_BASE_URL}/api/books/secure/return?bookId=${bookId}`, {
+			method: "PUT",
+			headers: {
+				Authorization: `Bearer ${token}`,
+				"Content-Type": "application/json"
+			}
+		})
+
+		if (!response.ok) {
+			const errorText = await response.text()
+			throw new Error(errorText || "Failed to return book")
+		}
+
+		return await response.text()
+	}
+
+	static async renewLoan(token: string, bookId: number): Promise<string> {
+		const response = await fetch(
+			`${API_BASE_URL}/api/books/secure/renew/loan?bookId=${bookId}`,
+			{
+				method: "PUT",
+				headers: {
+					Authorization: `Bearer ${token}`,
+					"Content-Type": "application/json"
+				}
+			}
+		)
+
+		if (!response.ok) {
+			const errorText = await response.text()
+			throw new Error(errorText || "Failed to renew loan")
+		}
+
+		return await response.text()
+	}
+
+	static async getReadingHistory(
+		token: string,
+		page: number = 0,
+		size: number = 10
+	): Promise<{
+		content: HistoryModel[]
+		totalElements: number
+		totalPages: number
+		size: number
+		number: number
+	}> {
+		const response = await fetch(
+			`${API_BASE_URL}/api/books/secure/readinghistory?page=${page}&size=${size}`,
+			{
+				headers: {
+					Authorization: `Bearer ${token}`,
+					"Content-Type": "application/json"
+				}
+			}
+		)
+
+		if (!response.ok) {
+			throw new Error("Failed to fetch reading history")
+		}
+
+		return await response.json()
 	}
 }

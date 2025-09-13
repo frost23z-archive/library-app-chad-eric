@@ -70,10 +70,7 @@ export const BookCheckoutPage = () => {
 			}))
 
 			if (loadedReviews.length > 0) {
-				const totalRating = loadedReviews.reduce(
-					(sum, review) => sum + review.rating,
-					0
-				)
+				const totalRating = loadedReviews.reduce((sum, review) => sum + review.rating, 0)
 				const averageRating = (
 					Math.round((totalRating / loadedReviews.length) * 2) / 2
 				).toFixed(1)

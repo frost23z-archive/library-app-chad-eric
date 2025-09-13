@@ -28,6 +28,9 @@ public class Checkout {
     @Column(length = 10)
     private String returnDate;
 
+    @Column(name = "renewal_count", columnDefinition = "integer default 0")
+    private int renewalCount = 0;
+
     @NonNull
     @ManyToOne
     private Book book;

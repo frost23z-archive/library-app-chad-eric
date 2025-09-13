@@ -50,19 +50,22 @@ export class ReviewService {
 	static async hasUserReviewed(bookId: number, token: string): Promise<boolean> {
 		try {
 			console.log(`Making request to check review status for book ${bookId}`)
-			const response = await fetch(`${API_BASE_URL}/api/reviews/secure/user?bookId=${bookId}`, {
-				headers: {
-					Authorization: `Bearer ${token}`
+			const response = await fetch(
+				`${API_BASE_URL}/api/reviews/secure/user?bookId=${bookId}`,
+				{
+					headers: {
+						Authorization: `Bearer ${token}`
+					}
 				}
-			})
+			)
 
 			console.log(`Review check response status: ${response.status}`)
-			
+
 			if (!response.ok) {
 				console.error(`Review check failed with status: ${response.status}`)
 				return false
 			}
-			
+
 			const result = await response.json()
 			console.log(`Review check result: ${result}`)
 			return result

@@ -1,6 +1,6 @@
-import { useState, useEffect } from "react"
-import { ReviewService } from "../services/ReviewService"
+import { useEffect, useState } from "react"
 import { useAuth } from "../services/auth/AuthContext"
+import { ReviewService } from "../services/ReviewService"
 
 interface ReviewFormProps {
 	bookId: number
@@ -45,7 +45,7 @@ export default function ReviewForm({ bookId, onSubmitted }: ReviewFormProps) {
 
 	const handleSubmit = async (e: React.FormEvent) => {
 		e.preventDefault()
-		
+
 		if (rating === 0) {
 			setError("Please select a rating")
 			return
@@ -65,10 +65,7 @@ export default function ReviewForm({ bookId, onSubmitted }: ReviewFormProps) {
 		setError("")
 
 		try {
-			await ReviewService.submitReview(
-				{ bookId, rating, reviewDescription },
-				token
-			)
+			await ReviewService.submitReview({ bookId, rating, reviewDescription }, token)
 			setRating(0)
 			setReviewDescription("")
 			setHasReviewed(true) // Update local state immediately
@@ -106,9 +103,7 @@ export default function ReviewForm({ bookId, onSubmitted }: ReviewFormProps) {
 		return (
 			<div className="bg-green-50 border border-green-200 rounded-lg p-4 text-center">
 				<p className="text-green-700">✓ You have already reviewed this book</p>
-				<p className="text-green-600 text-sm mt-1">
-					Thank you for sharing your thoughts!
-				</p>
+				<p className="text-green-600 text-sm mt-1">Thank you for sharing your thoughts!</p>
 			</div>
 		)
 	}
@@ -116,7 +111,7 @@ export default function ReviewForm({ bookId, onSubmitted }: ReviewFormProps) {
 	return (
 		<div className="bg-white border border-gray-200 rounded-lg p-6">
 			<h3 className="text-lg font-semibold mb-4">Leave a Review</h3>
-			
+
 			{error && (
 				<div className="bg-red-50 border border-red-200 rounded-lg p-3 mb-4">
 					<p className="text-red-700 text-sm">{error}</p>
@@ -125,11 +120,9 @@ export default function ReviewForm({ bookId, onSubmitted }: ReviewFormProps) {
 
 			<form onSubmit={handleSubmit}>
 				<div className="mb-4">
-					<label className="block text-sm font-medium text-gray-700 mb-2">
-						Rating
-					</label>
+					<label className="block text-sm font-medium text-gray-700 mb-2">Rating</label>
 					<div className="flex space-x-1">
-						{[1, 2, 3, 4, 5].map((star) => (
+						{[1, 2, 3, 4, 5].map(star => (
 							<button
 								key={star}
 								type="button"
@@ -145,12 +138,10 @@ export default function ReviewForm({ bookId, onSubmitted }: ReviewFormProps) {
 				</div>
 
 				<div className="mb-4">
-					<label className="block text-sm font-medium text-gray-700 mb-2">
-						Review
-					</label>
+					<label className="block text-sm font-medium text-gray-700 mb-2">Review</label>
 					<textarea
 						value={reviewDescription}
-						onChange={(e) => setReviewDescription(e.target.value)}
+						onChange={e => setReviewDescription(e.target.value)}
 						className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
 						rows={4}
 						placeholder="Share your thoughts about this book..."
